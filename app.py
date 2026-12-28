@@ -4,7 +4,7 @@ import os
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 # Set this to True on the demo/staging-failure branch after staging has a baseline.
-FAIL_IN_STAGING = False
+FAIL_IN_STAGING = True
 
 
 def health(environment: str) -> int:
@@ -24,7 +24,7 @@ class Handler(BaseHTTPRequestHandler):
         elif self.path == "/":
             status = 200
             content = {
-                "application": "PR2 release demo",
+                "application": "PR2 release demo staging failure",
                 "environment": environment,
                 "revision": revision,
                 "placeholder": os.environ.get("APP_PLACEHOLDER", "false") == "true",
