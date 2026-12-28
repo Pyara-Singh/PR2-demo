@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: pr2-preview
+    runtime: image
+    plan: free
+    healthCheckPath: /healthz
+    image:
+      url: ghcr.io/pyara-singh/pr2-demo@sha256:b83533807e18f2d1815bae33daef9a01968b58d989bd9b25e7c5d47732920274
+    envVars:
+      - key: APP_ENV
+        value: preview
+  - type: web
+    name: pr2-staging
+    runtime: image
+    plan: free
+    healthCheckPath: /healthz
+    image:
+      url: ghcr.io/pyara-singh/pr2-demo@sha256:b83533807e18f2d1815bae33daef9a01968b58d989bd9b25e7c5d47732920274
+    envVars:
+      - key: APP_ENV
+        value: staging
